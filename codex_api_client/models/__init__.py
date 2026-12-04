@@ -14,6 +14,7 @@
 
 
 # import models into model package
+from codex_api_client.models.advertise_state import AdvertiseState
 from codex_api_client.models.connection import Connection
 from codex_api_client.models.data_item import DataItem
 from codex_api_client.models.data_list import DataList

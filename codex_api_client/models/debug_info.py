@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from codex_api_client.models.connection import Connection
 from codex_api_client.models.nat_info import NatInfo
+from codex_api_client.models.node import Node
 from codex_api_client.models.peers_table import PeersTable
 from codex_api_client.models.storage_version import StorageVersion
 from typing import Optional, Set
@@ -33,16 +34,14 @@ class DebugInfo(BaseModel):
     id: StrictStr = Field(description="Peer Identity reference as specified at https://docs.libp2p.io/concepts/fundamentals/peers/")
     addrs: List[StrictStr]
     spr: StrictStr = Field(description="Signed Peer Record (libp2p)")
-    provider_record: Optional[StrictStr] = Field(default=None, description="Signed Peer Record (libp2p)", alias="providerRecord")
-    provider_addresses: List[StrictStr] = Field(alias="providerAddresses")
-    discovery_addresses: List[StrictStr] = Field(alias="discoveryAddresses")
     libp2p_pub_key: StrictStr = Field(description="Hex-encoded libp2p public key of the node", alias="libp2pPubKey")
     mix_pub_key: Optional[StrictStr] = Field(default=None, description="Hex-encoded mix public key (present only for nodes that support mix)", alias="mixPubKey")
     table: PeersTable
     storage: StorageVersion
     nat: Optional[NatInfo] = None
     connections: Optional[List[Connection]] = None
-    __properties: ClassVar[List[str]] = ["id", "addrs", "spr", "providerRecord", "providerAddresses", "discoveryAddresses", "libp2pPubKey", "mixPubKey", "table", "storage", "nat", "connections"]
+    service_providers: Optional[Dict[str, List[Node]]] = Field(default=None, description="Providers found by service discovery, by service id", alias="serviceProviders")
+    __properties: ClassVar[List[str]] = ["id", "addrs", "spr", "libp2pPubKey", "mixPubKey", "table", "storage", "nat", "connections", "serviceProviders"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +98,15 @@ class DebugInfo(BaseModel):
                 if _item_connections:
                     _items.append(_item_connections.to_dict())
             _dict['connections'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each value in service_providers (dict of array)
+        _field_dict_of_array = {}
+        if self.service_providers:
+            for _key_service_providers in self.service_providers:
+                if self.service_providers[_key_service_providers] is not None:
+                    _field_dict_of_array[_key_service_providers] = [
+                        _item.to_dict() for _item in self.service_providers[_key_service_providers]
+                    ]
+            _dict['serviceProviders'] = _field_dict_of_array
         # set to None if mix_pub_key (nullable) is None
         # and model_fields_set contains the field
         if self.mix_pub_key is None and "mix_pub_key" in self.model_fields_set:
@@ -119,15 +127,20 @@ class DebugInfo(BaseModel):
             "id": obj.get("id"),
             "addrs": obj.get("addrs"),
             "spr": obj.get("spr"),
-            "providerRecord": obj.get("providerRecord"),
-            "providerAddresses": obj.get("providerAddresses"),
-            "discoveryAddresses": obj.get("discoveryAddresses"),
             "libp2pPubKey": obj.get("libp2pPubKey"),
             "mixPubKey": obj.get("mixPubKey"),
             "table": PeersTable.from_dict(obj["table"]) if obj.get("table") is not None else None,
             "storage": StorageVersion.from_dict(obj["storage"]) if obj.get("storage") is not None else None,
             "nat": NatInfo.from_dict(obj["nat"]) if obj.get("nat") is not None else None,
-            "connections": [Connection.from_dict(_item) for _item in obj["connections"]] if obj.get("connections") is not None else None
+            "connections": [Connection.from_dict(_item) for _item in obj["connections"]] if obj.get("connections") is not None else None,
+            "serviceProviders": dict(
+                (_k,
+                        [Node.from_dict(_item) for _item in _v]
+                        if _v is not None
+                        else None
+                )
+                for _k, _v in obj.get("serviceProviders", {}).items()
+            )
         })
         return _obj
 

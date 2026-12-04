@@ -58,7 +58,7 @@ class NodeApi:
     ) -> None:
         """Connect to a peer
 
-        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial. 
+        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial.  A peer connected through this endpoint is also queried for blocks by direct downloads, in addition to the providers found through the DHT, until it disconnects. 
 
         :param peer_id: Peer that should be dialed. (required)
         :type peer_id: str
@@ -130,7 +130,7 @@ class NodeApi:
     ) -> ApiResponse[None]:
         """Connect to a peer
 
-        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial. 
+        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial.  A peer connected through this endpoint is also queried for blocks by direct downloads, in addition to the providers found through the DHT, until it disconnects. 
 
         :param peer_id: Peer that should be dialed. (required)
         :type peer_id: str
@@ -202,7 +202,7 @@ class NodeApi:
     ) -> RESTResponseType:
         """Connect to a peer
 
-        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial. 
+        If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used to invoke peer discovery, if it succeeds the returned addresses will be used to dial.  A peer connected through this endpoint is also queried for blocks by direct downloads, in addition to the providers found through the DHT, until it disconnects. 
 
         :param peer_id: Peer that should be dialed. (required)
         :type peer_id: str
@@ -605,7 +605,7 @@ class NodeApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '503': None,
+            '500': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -668,7 +668,7 @@ class NodeApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '503': None,
+            '500': None,
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -731,7 +731,7 @@ class NodeApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "str",
-            '503': None,
+            '500': None,
         }
         response_data = self.api_client.call_api(
             *_param,

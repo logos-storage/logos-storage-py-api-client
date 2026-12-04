@@ -17,6 +17,9 @@ Connect to a peer
 If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used
 to invoke peer discovery, if it succeeds the returned addresses will be used to dial.
 
+A peer connected through this endpoint is also queried for blocks by direct downloads,
+in addition to the providers found through the DHT, until it disconnects.
+
 
 ### Example
 
@@ -198,7 +201,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Node&#39;s SPR |  -  |
-**503** | Node SPR not ready, try again later |  -  |
+**500** | Node SPR not ready, try again later |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

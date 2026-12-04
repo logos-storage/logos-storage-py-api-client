@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,12 +26,10 @@ class Node(BaseModel):
     """
     Node
     """ # noqa: E501
-    node_id: StrictStr = Field(alias="nodeId")
     peer_id: StrictStr = Field(alias="peerId")
-    record: StrictStr
-    address: StrictStr
-    seen: StrictBool
-    __properties: ClassVar[List[str]] = ["nodeId", "peerId", "record", "address", "seen"]
+    addresses: List[StrictStr]
+    last_seen: Optional[StrictInt] = Field(default=None, description="Unix timestamp of the last contact with this peer; absent for the local node", alias="lastSeen")
+    __properties: ClassVar[List[str]] = ["peerId", "addresses", "lastSeen"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -72,6 +70,11 @@ class Node(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if last_seen (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_seen is None and "last_seen" in self.model_fields_set:
+            _dict['lastSeen'] = None
+
         return _dict
 
     @classmethod
@@ -84,11 +87,9 @@ class Node(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "nodeId": obj.get("nodeId"),
             "peerId": obj.get("peerId"),
-            "record": obj.get("record"),
-            "address": obj.get("address"),
-            "seen": obj.get("seen")
+            "addresses": obj.get("addresses"),
+            "lastSeen": obj.get("lastSeen")
         })
         return _obj
 

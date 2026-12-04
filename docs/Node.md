@@ -5,11 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**node_id** | **str** |  | 
 **peer_id** | **str** |  | 
-**record** | **str** |  | 
-**address** | **str** |  | 
-**seen** | **bool** |  | 
+**addresses** | **List[str]** |  | 
+**last_seen** | **int** | Unix timestamp of the last contact with this peer; absent for the local node | [optional] 
 
 ## Example
 
