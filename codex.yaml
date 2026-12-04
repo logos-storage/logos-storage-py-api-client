@@ -32,6 +32,15 @@ components:
       description: Content Identifier as specified at https://github.com/multiformats/cid
       example: QmYyQSo1c1Ym7orWxLYvCrM2EmxFTANf8wXmmE7DWjhx5N
 
+    NameKey:
+      type: string
+      description: The DHT key of a name, encoded as a CID.
+
+    Label:
+      type: string
+      description: A UTF-8 string of 1 to 256 bytes.
+      example: logos-chat
+
     LogLevel:
       type: string
       description: "One of the log levels: TRACE, DEBUG, INFO, NOTICE, WARN, ERROR or FATAL"
@@ -58,22 +67,20 @@ components:
     Node:
       type: object
       required:
-       - nodeId
        - peerId
-       - record
-       - address
-       - seen
+       - addresses
       properties:
-        nodeId:
-          type: string
         peerId:
           type: string
-        record:
-          type: string
-        address:
-          type: string
-        seen:
-          type: boolean
+        addresses:
+          type: array
+          items:
+            $ref: "#/components/schemas/MultiAddress"
+        lastSeen:
+          type: integer
+          format: int64
+          nullable: true
+          description: Unix timestamp of the last contact with this peer; absent for the local node
 
     StorageVersion:
       type: object
@@ -104,8 +111,6 @@ components:
         - id
         - addrs
         - spr
-        - providerAddresses
-        - discoveryAddresses
         - libp2pPubKey
         - table
         - storage
@@ -118,16 +123,6 @@ components:
             $ref: "#/components/schemas/MultiAddress"
         spr:
           $ref: "#/components/schemas/SPR"
-        providerRecord:
-          $ref: "#/components/schemas/SPR"
-        providerAddresses:
-          type: array
-          items:
-            $ref: "#/components/schemas/MultiAddress"
-        discoveryAddresses:
-          type: array
-          items:
-            $ref: "#/components/schemas/MultiAddress"
         libp2pPubKey:
           type: string
           description: Hex-encoded libp2p public key of the node
@@ -145,6 +140,13 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Connection"
+        serviceProviders:
+          type: object
+          description: Providers found by service discovery, by service id
+          additionalProperties:
+            type: array
+            items:
+              $ref: "#/components/schemas/Node"
 
     NatInfo:
       type: object
@@ -201,6 +203,18 @@ components:
           $ref: "#/components/schemas/Cid"
         manifest:
           $ref: "#/components/schemas/ManifestItem"
+
+    AdvertiseState:
+      type: object
+      required:
+        - cid
+        - advertise
+      properties:
+        cid:
+          $ref: "#/components/schemas/Cid"
+        advertise:
+          type: boolean
+          description: "Whether the dataset is announced to the DHT and served to peers"
 
     ManifestItem:
       type: object
@@ -265,6 +279,8 @@ tags:
     description: Node management
   - name: Debug
     description: Debugging configuration
+  - name: Names
+    description: Names that point to a dataset CID
 
 paths:
   "/connect/{peerId}":
@@ -273,6 +289,9 @@ paths:
       description: |
         If `addrs` param is supplied, it will be used to dial the peer, otherwise the `peerId` is used
         to invoke peer discovery, if it succeeds the returned addresses will be used to dial.
+
+        A peer connected through this endpoint is also queried for blocks by direct downloads,
+        in addition to the providers found through the DHT, until it disconnects.
       tags: [Node]
       operationId: connectPeer
       parameters:
@@ -342,6 +361,13 @@ paths:
           schema:
             type: string
             example: 'attachment; filename="storage.png"'
+        - name: advertise
+          in: query
+          required: false
+          description: "When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true."
+          schema:
+            type: boolean
+            default: true
       requestBody:
         content:
           application/octet-stream:
@@ -420,6 +446,13 @@ paths:
           schema:
             $ref: "#/components/schemas/Cid"
           description: "File to be downloaded."
+        - name: advertise
+          in: query
+          required: false
+          description: "When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true."
+          schema:
+            type: boolean
+            default: true
       responses:
         "200":
           description: Manifest information for download that has been started.
@@ -446,6 +479,13 @@ paths:
           schema:
             $ref: "#/components/schemas/Cid"
           description: "File to be downloaded."
+        - name: advertise
+          in: query
+          required: false
+          description: "When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true."
+          schema:
+            type: boolean
+            default: true
       responses:
         "200":
           description: Retrieved content specified by CID
@@ -473,6 +513,13 @@ paths:
           schema:
             $ref: "#/components/schemas/Cid"
           description: "File for which the manifest is to be downloaded."
+        - name: advertise
+          in: query
+          required: false
+          description: "When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true."
+          schema:
+            type: boolean
+            default: true
       responses:
         "200":
           description: Manifest information.
@@ -484,6 +531,62 @@ paths:
           description: Invalid CID is specified
         "404":
           description: Failed to download dataset manifest
+        "500":
+          description: Well it was bad-bad
+
+  "/data/{cid}/advertise":
+    get:
+      summary: "Check whether the dataset is announced to the DHT and served to peers."
+      tags: [Data]
+      operationId: getAdvertise
+      parameters:
+        - in: path
+          name: cid
+          required: true
+          schema:
+            $ref: "#/components/schemas/Cid"
+          description: "Dataset to be checked."
+      responses:
+        "200":
+          description: Advertise state of the dataset
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdvertiseState"
+        "400":
+          description: Invalid or non-manifest CID is specified
+        "404":
+          description: Dataset not found in the local node
+        "500":
+          description: Well it was bad-bad
+    post:
+      summary: "Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire."
+      tags: [Data]
+      operationId: setAdvertise
+      parameters:
+        - in: path
+          name: cid
+          required: true
+          schema:
+            $ref: "#/components/schemas/Cid"
+          description: "Dataset to be announced or hidden."
+        - name: advertise
+          in: query
+          required: true
+          description: "When false, the dataset is neither announced to the DHT nor served to peers."
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Advertise state of the dataset
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdvertiseState"
+        "400":
+          description: Invalid or non-manifest CID, or invalid advertise value is specified
+        "404":
+          description: Dataset not found in the local node
         "500":
           description: Well it was bad-bad
 
@@ -546,7 +649,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SPRRead"
-        "503":
+        "500":
           description: Node SPR not ready, try again later
 
   "/peerid":
@@ -598,3 +701,128 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DebugInfo"
+
+  "/names":
+    post:
+      summary: "Publish a name record for the label and the CID."
+      tags: [Names]
+      operationId: publishName
+      parameters:
+        - name: label
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Label"
+        - name: cid
+          in: query
+          required: true
+          description: "The dataset CID that the name record points to."
+          schema:
+            $ref: "#/components/schemas/Cid"
+        - name: seqnum
+          in: query
+          required: false
+          description: "When it is 0 or missing, the node takes the current Unix time."
+          schema:
+            type: integer
+            format: uint64
+            default: 0
+      responses:
+        "200":
+          description: The name key
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/NameKey"
+        "400":
+          description: Invalid label, CID or seqnum, or the seqnum is refused
+        "403":
+          description: The Origin header is refused
+    delete:
+      summary: "Stop publishing the name record corresponding to the label."
+      tags: [Names]
+      operationId: stopPublishingName
+      parameters:
+        - name: label
+          in: query
+          required: true
+          schema:
+            $ref: "#/components/schemas/Label"
+      responses:
+        "204":
+          description: The name record is deleted
+        "400":
+          description: Invalid label
+
+  "/names/{nameKey}":
+    get:
+      summary: "Return the CID of the name key."
+      tags: [Names]
+      operationId: resolveName
+      parameters:
+        - in: path
+          name: nameKey
+          required: true
+          schema:
+            $ref: "#/components/schemas/NameKey"
+      responses:
+        "200":
+          description: The dataset CID of the name record
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Cid"
+        "400":
+          description: Invalid name key
+        "404":
+          description: The DHT doesn't have a name record for the name key
+
+  "/names/{nameKey}/refresh":
+    post:
+      summary: "Advertise the name record of the name key again."
+      tags: [Names]
+      operationId: refreshName
+      parameters:
+        - in: path
+          name: nameKey
+          required: true
+          schema:
+            $ref: "#/components/schemas/NameKey"
+      responses:
+        "204":
+          description: The name record is advertised again
+        "400":
+          description: Invalid name key
+        "403":
+          description: The Origin header is refused
+        "404":
+          description: The DHT doesn't have a name record for the name key
+
+  "/names/{peerId}/{label}":
+    get:
+      summary: "Return the CID that the peer publishes for the label."
+      tags: [Names]
+      operationId: resolveNameByKey
+      parameters:
+        - in: path
+          name: peerId
+          required: true
+          description: "The peer ID of the publisher."
+          schema:
+            $ref: "#/components/schemas/PeerId"
+        - in: path
+          name: label
+          required: true
+          schema:
+            $ref: "#/components/schemas/Label"
+      responses:
+        "200":
+          description: The dataset CID of the name record
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/Cid"
+        "400":
+          description: Invalid peer ID or label
+        "404":
+          description: The DHT doesn't have a name record for the name

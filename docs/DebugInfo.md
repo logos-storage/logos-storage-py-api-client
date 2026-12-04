@@ -8,15 +8,13 @@ Name | Type | Description | Notes
 **id** | **str** | Peer Identity reference as specified at https://docs.libp2p.io/concepts/fundamentals/peers/ | 
 **addrs** | **List[str]** |  | 
 **spr** | **str** | Signed Peer Record (libp2p) | 
-**provider_record** | **str** | Signed Peer Record (libp2p) | [optional] 
-**provider_addresses** | **List[str]** |  | 
-**discovery_addresses** | **List[str]** |  | 
 **libp2p_pub_key** | **str** | Hex-encoded libp2p public key of the node | 
 **mix_pub_key** | **str** | Hex-encoded mix public key (present only for nodes that support mix) | [optional] 
 **table** | [**PeersTable**](PeersTable.md) |  | 
 **storage** | [**StorageVersion**](StorageVersion.md) |  | 
 **nat** | [**NatInfo**](NatInfo.md) |  | [optional] 
 **connections** | [**List[Connection]**](Connection.md) |  | [optional] 
+**service_providers** | **Dict[str, List[Node]]** | Providers found by service discovery, by service id | [optional] 
 
 ## Example
 

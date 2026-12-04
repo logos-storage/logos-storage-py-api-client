@@ -4,12 +4,14 @@ codex_api_client/__init__.py
 codex_api_client/api/__init__.py
 codex_api_client/api/data_api.py
 codex_api_client/api/debug_api.py
+codex_api_client/api/names_api.py
 codex_api_client/api/node_api.py
 codex_api_client/api_client.py
 codex_api_client/api_response.py
 codex_api_client/configuration.py
 codex_api_client/exceptions.py
 codex_api_client/models/__init__.py
+codex_api_client/models/advertise_state.py
 codex_api_client/models/connection.py
 codex_api_client/models/data_item.py
 codex_api_client/models/data_list.py
@@ -25,6 +27,7 @@ codex_api_client/models/spr_read.py
 codex_api_client/models/storage_version.py
 codex_api_client/py.typed
 codex_api_client/rest.py
+docs/AdvertiseState.md
 docs/Connection.md
 docs/DataApi.md
 docs/DataItem.md
@@ -33,6 +36,7 @@ docs/DebugApi.md
 docs/DebugInfo.md
 docs/HasBlock200Response.md
 docs/ManifestItem.md
+docs/NamesApi.md
 docs/NatInfo.md
 docs/Node.md
 docs/NodeApi.md
@@ -47,8 +51,6 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_connection.py
-test/test_has_block200_response.py
-test/test_nat_info.py
-test/test_storage_version.py
+test/test_advertise_state.py
+test/test_names_api.py
 tox.ini

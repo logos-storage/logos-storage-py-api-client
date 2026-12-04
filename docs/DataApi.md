@@ -9,8 +9,10 @@ Method | HTTP request | Description
 [**download_network**](DataApi.md#download_network) | **POST** /data/{cid}/network | Download a file from the network to the local node if it&#39;s not available locally. Note: Download is performed async. Call can return before download is completed.
 [**download_network_manifest**](DataApi.md#download_network_manifest) | **GET** /data/{cid}/network/manifest | Download only the dataset manifest from the network to the local node if it&#39;s not available locally.
 [**download_network_stream**](DataApi.md#download_network_stream) | **GET** /data/{cid}/network/stream | Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
+[**get_advertise**](DataApi.md#get_advertise) | **GET** /data/{cid}/advertise | Check whether the dataset is announced to the DHT and served to peers.
 [**has_block**](DataApi.md#has_block) | **GET** /data/{cid}/exists | Check if a block identified by CID exists in the local node.
 [**list_data**](DataApi.md#list_data) | **GET** /data | Lists manifest CIDs stored locally in node.
+[**set_advertise**](DataApi.md#set_advertise) | **POST** /data/{cid}/advertise | Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
 [**space**](DataApi.md#space) | **GET** /space | Gets a summary of the storage space allocation of the node.
 [**upload**](DataApi.md#upload) | **POST** /data | Upload a file in a streaming manner. Once finished, the file is stored in the node and can be retrieved by any node in the network using the returned CID.
 
@@ -149,7 +151,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **download_network**
-> DataItem download_network(cid)
+> DataItem download_network(cid, advertise=advertise)
 
 Download a file from the network to the local node if it's not available locally. Note: Download is performed async. Call can return before download is completed.
 
@@ -174,10 +176,11 @@ with codex_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = codex_api_client.DataApi(api_client)
     cid = 'cid_example' # str | File to be downloaded.
+    advertise = True # bool | When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. (optional) (default to True)
 
     try:
         # Download a file from the network to the local node if it's not available locally. Note: Download is performed async. Call can return before download is completed.
-        api_response = api_instance.download_network(cid)
+        api_response = api_instance.download_network(cid, advertise=advertise)
         print("The response of DataApi->download_network:\n")
         pprint(api_response)
     except Exception as e:
@@ -192,6 +195,7 @@ with codex_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cid** | **str**| File to be downloaded. | 
+ **advertise** | **bool**| When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. | [optional] [default to True]
 
 ### Return type
 
@@ -218,7 +222,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **download_network_manifest**
-> DataItem download_network_manifest(cid)
+> DataItem download_network_manifest(cid, advertise=advertise)
 
 Download only the dataset manifest from the network to the local node if it's not available locally.
 
@@ -243,10 +247,11 @@ with codex_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = codex_api_client.DataApi(api_client)
     cid = 'cid_example' # str | File for which the manifest is to be downloaded.
+    advertise = True # bool | When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. (optional) (default to True)
 
     try:
         # Download only the dataset manifest from the network to the local node if it's not available locally.
-        api_response = api_instance.download_network_manifest(cid)
+        api_response = api_instance.download_network_manifest(cid, advertise=advertise)
         print("The response of DataApi->download_network_manifest:\n")
         pprint(api_response)
     except Exception as e:
@@ -261,6 +266,7 @@ with codex_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cid** | **str**| File for which the manifest is to be downloaded. | 
+ **advertise** | **bool**| When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. | [optional] [default to True]
 
 ### Return type
 
@@ -287,7 +293,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **download_network_stream**
-> bytearray download_network_stream(cid)
+> bytearray download_network_stream(cid, advertise=advertise)
 
 Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
 
@@ -311,10 +317,11 @@ with codex_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = codex_api_client.DataApi(api_client)
     cid = 'cid_example' # str | File to be downloaded.
+    advertise = True # bool | When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. (optional) (default to True)
 
     try:
         # Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
-        api_response = api_instance.download_network_stream(cid)
+        api_response = api_instance.download_network_stream(cid, advertise=advertise)
         print("The response of DataApi->download_network_stream:\n")
         pprint(api_response)
     except Exception as e:
@@ -329,6 +336,7 @@ with codex_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cid** | **str**| File to be downloaded. | 
+ **advertise** | **bool**| When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. | [optional] [default to True]
 
 ### Return type
 
@@ -350,6 +358,75 @@ No authorization required
 **200** | Retrieved content specified by CID |  -  |
 **400** | Invalid CID is specified |  -  |
 **404** | Content specified by the CID is not found |  -  |
+**500** | Well it was bad-bad |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_advertise**
+> AdvertiseState get_advertise(cid)
+
+Check whether the dataset is announced to the DHT and served to peers.
+
+### Example
+
+
+```python
+import codex_api_client
+from codex_api_client.models.advertise_state import AdvertiseState
+from codex_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8080/api/storage/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = codex_api_client.Configuration(
+    host = "http://localhost:8080/api/storage/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with codex_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = codex_api_client.DataApi(api_client)
+    cid = 'cid_example' # str | Dataset to be checked.
+
+    try:
+        # Check whether the dataset is announced to the DHT and served to peers.
+        api_response = api_instance.get_advertise(cid)
+        print("The response of DataApi->get_advertise:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DataApi->get_advertise: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cid** | **str**| Dataset to be checked. | 
+
+### Return type
+
+[**AdvertiseState**](AdvertiseState.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Advertise state of the dataset |  -  |
+**400** | Invalid or non-manifest CID is specified |  -  |
+**404** | Dataset not found in the local node |  -  |
 **500** | Well it was bad-bad |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -488,6 +565,77 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **set_advertise**
+> AdvertiseState set_advertise(cid, advertise)
+
+Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
+
+### Example
+
+
+```python
+import codex_api_client
+from codex_api_client.models.advertise_state import AdvertiseState
+from codex_api_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8080/api/storage/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = codex_api_client.Configuration(
+    host = "http://localhost:8080/api/storage/v1"
+)
+
+
+# Enter a context with an instance of the API client
+with codex_api_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = codex_api_client.DataApi(api_client)
+    cid = 'cid_example' # str | Dataset to be announced or hidden.
+    advertise = True # bool | When false, the dataset is neither announced to the DHT nor served to peers.
+
+    try:
+        # Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
+        api_response = api_instance.set_advertise(cid, advertise)
+        print("The response of DataApi->set_advertise:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DataApi->set_advertise: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cid** | **str**| Dataset to be announced or hidden. | 
+ **advertise** | **bool**| When false, the dataset is neither announced to the DHT nor served to peers. | 
+
+### Return type
+
+[**AdvertiseState**](AdvertiseState.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Advertise state of the dataset |  -  |
+**400** | Invalid or non-manifest CID, or invalid advertise value is specified |  -  |
+**404** | Dataset not found in the local node |  -  |
+**500** | Well it was bad-bad |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **space**
 > Space space()
 
@@ -552,7 +700,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **upload**
-> str upload(content_type=content_type, content_disposition=content_disposition, body=body)
+> str upload(content_type=content_type, content_disposition=content_disposition, advertise=advertise, body=body)
 
 Upload a file in a streaming manner. Once finished, the file is stored in the node and can be retrieved by any node in the network using the returned CID.
 
@@ -577,11 +725,12 @@ with codex_api_client.ApiClient(configuration) as api_client:
     api_instance = codex_api_client.DataApi(api_client)
     content_type = 'image/png' # str | The content type of the file. Must be valid. (optional)
     content_disposition = 'attachment; filename=\"storage.png\"' # str | The content disposition used to send the filename. (optional)
+    advertise = True # bool | When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. (optional) (default to True)
     body = None # bytearray |  (optional)
 
     try:
         # Upload a file in a streaming manner. Once finished, the file is stored in the node and can be retrieved by any node in the network using the returned CID.
-        api_response = api_instance.upload(content_type=content_type, content_disposition=content_disposition, body=body)
+        api_response = api_instance.upload(content_type=content_type, content_disposition=content_disposition, advertise=advertise, body=body)
         print("The response of DataApi->upload:\n")
         pprint(api_response)
     except Exception as e:
@@ -597,6 +746,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **content_type** | **str**| The content type of the file. Must be valid. | [optional] 
  **content_disposition** | **str**| The content disposition used to send the filename. | [optional] 
+ **advertise** | **bool**| When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true. | [optional] [default to True]
  **body** | **bytearray**|  | [optional] 
 
 ### Return type

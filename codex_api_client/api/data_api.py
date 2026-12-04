@@ -16,9 +16,10 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBytes, StrictStr
+from pydantic import Field, StrictBool, StrictBytes, StrictStr
 from typing import Optional, Tuple, Union
 from typing_extensions import Annotated
+from codex_api_client.models.advertise_state import AdvertiseState
 from codex_api_client.models.data_item import DataItem
 from codex_api_client.models.data_list import DataList
 from codex_api_client.models.has_block200_response import HasBlock200Response
@@ -568,6 +569,7 @@ class DataApi:
     def download_network(
         self,
         cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -586,6 +588,8 @@ class DataApi:
 
         :param cid: File to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -610,6 +614,7 @@ class DataApi:
 
         _param = self._download_network_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,6 +642,7 @@ class DataApi:
     def download_network_with_http_info(
         self,
         cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -655,6 +661,8 @@ class DataApi:
 
         :param cid: File to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -679,6 +687,7 @@ class DataApi:
 
         _param = self._download_network_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -706,6 +715,7 @@ class DataApi:
     def download_network_without_preload_content(
         self,
         cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -724,6 +734,8 @@ class DataApi:
 
         :param cid: File to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -748,6 +760,7 @@ class DataApi:
 
         _param = self._download_network_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -770,6 +783,7 @@ class DataApi:
     def _download_network_serialize(
         self,
         cid,
+        advertise,
         _request_auth,
         _content_type,
         _headers,
@@ -794,6 +808,10 @@ class DataApi:
         if cid is not None:
             _path_params['cid'] = cid
         # process the query parameters
+        if advertise is not None:
+            
+            _query_params.append(('advertise', advertise))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter
@@ -834,6 +852,7 @@ class DataApi:
     def download_network_manifest(
         self,
         cid: Annotated[StrictStr, Field(description="File for which the manifest is to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -852,6 +871,8 @@ class DataApi:
 
         :param cid: File for which the manifest is to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -876,6 +897,7 @@ class DataApi:
 
         _param = self._download_network_manifest_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -903,6 +925,7 @@ class DataApi:
     def download_network_manifest_with_http_info(
         self,
         cid: Annotated[StrictStr, Field(description="File for which the manifest is to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -921,6 +944,8 @@ class DataApi:
 
         :param cid: File for which the manifest is to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -945,6 +970,7 @@ class DataApi:
 
         _param = self._download_network_manifest_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -972,6 +998,7 @@ class DataApi:
     def download_network_manifest_without_preload_content(
         self,
         cid: Annotated[StrictStr, Field(description="File for which the manifest is to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -990,6 +1017,8 @@ class DataApi:
 
         :param cid: File for which the manifest is to be downloaded. (required)
         :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1014,6 +1043,7 @@ class DataApi:
 
         _param = self._download_network_manifest_serialize(
             cid=cid,
+            advertise=advertise,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1034,6 +1064,560 @@ class DataApi:
 
 
     def _download_network_manifest_serialize(
+        self,
+        cid,
+        advertise,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if cid is not None:
+            _path_params['cid'] = cid
+        # process the query parameters
+        if advertise is not None:
+            
+            _query_params.append(('advertise', advertise))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/data/{cid}/network/manifest',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def download_network_stream(
+        self,
+        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> bytearray:
+        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
+
+
+        :param cid: File to be downloaded. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._download_network_stream_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def download_network_stream_with_http_info(
+        self,
+        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[bytearray]:
+        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
+
+
+        :param cid: File to be downloaded. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._download_network_stream_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def download_network_stream_without_preload_content(
+        self,
+        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
+
+
+        :param cid: File to be downloaded. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._download_network_stream_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "bytearray",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _download_network_stream_serialize(
+        self,
+        cid,
+        advertise,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if cid is not None:
+            _path_params['cid'] = cid
+        # process the query parameters
+        if advertise is not None:
+            
+            _query_params.append(('advertise', advertise))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/octet-stream'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/data/{cid}/network/stream',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def get_advertise(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be checked.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AdvertiseState:
+        """Check whether the dataset is announced to the DHT and served to peers.
+
+
+        :param cid: Dataset to be checked. (required)
+        :type cid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_advertise_serialize(
+            cid=cid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def get_advertise_with_http_info(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be checked.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AdvertiseState]:
+        """Check whether the dataset is announced to the DHT and served to peers.
+
+
+        :param cid: Dataset to be checked. (required)
+        :type cid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_advertise_serialize(
+            cid=cid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def get_advertise_without_preload_content(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be checked.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Check whether the dataset is announced to the DHT and served to peers.
+
+
+        :param cid: Dataset to be checked. (required)
+        :type cid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._get_advertise_serialize(
+            cid=cid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _get_advertise_serialize(
         self,
         cid,
         _request_auth,
@@ -1080,273 +1664,7 @@ class DataApi:
 
         return self.api_client.param_serialize(
             method='GET',
-            resource_path='/data/{cid}/network/manifest',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
-    def download_network_stream(
-        self,
-        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> bytearray:
-        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
-
-
-        :param cid: File to be downloaded. (required)
-        :type cid: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._download_network_stream_serialize(
-            cid=cid,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "bytearray",
-            '400': None,
-            '404': None,
-            '500': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def download_network_stream_with_http_info(
-        self,
-        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[bytearray]:
-        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
-
-
-        :param cid: File to be downloaded. (required)
-        :type cid: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._download_network_stream_serialize(
-            cid=cid,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "bytearray",
-            '400': None,
-            '404': None,
-            '500': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def download_network_stream_without_preload_content(
-        self,
-        cid: Annotated[StrictStr, Field(description="File to be downloaded.")],
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
-
-
-        :param cid: File to be downloaded. (required)
-        :type cid: str
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._download_network_stream_serialize(
-            cid=cid,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "bytearray",
-            '400': None,
-            '404': None,
-            '500': None,
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _download_network_stream_serialize(
-        self,
-        cid,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        if cid is not None:
-            _path_params['cid'] = cid
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/octet-stream'
-                ]
-            )
-
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='GET',
-            resource_path='/data/{cid}/network/stream',
+            resource_path='/data/{cid}/advertise',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -1880,6 +2198,289 @@ class DataApi:
 
 
     @validate_call
+    def set_advertise(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be announced or hidden.")],
+        advertise: Annotated[StrictBool, Field(description="When false, the dataset is neither announced to the DHT nor served to peers.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> AdvertiseState:
+        """Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
+
+
+        :param cid: Dataset to be announced or hidden. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. (required)
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_advertise_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def set_advertise_with_http_info(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be announced or hidden.")],
+        advertise: Annotated[StrictBool, Field(description="When false, the dataset is neither announced to the DHT nor served to peers.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[AdvertiseState]:
+        """Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
+
+
+        :param cid: Dataset to be announced or hidden. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. (required)
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_advertise_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def set_advertise_without_preload_content(
+        self,
+        cid: Annotated[StrictStr, Field(description="Dataset to be announced or hidden.")],
+        advertise: Annotated[StrictBool, Field(description="When false, the dataset is neither announced to the DHT nor served to peers.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
+
+
+        :param cid: Dataset to be announced or hidden. (required)
+        :type cid: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. (required)
+        :type advertise: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._set_advertise_serialize(
+            cid=cid,
+            advertise=advertise,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "AdvertiseState",
+            '400': None,
+            '404': None,
+            '500': None,
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _set_advertise_serialize(
+        self,
+        cid,
+        advertise,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if cid is not None:
+            _path_params['cid'] = cid
+        # process the query parameters
+        if advertise is not None:
+            
+            _query_params.append(('advertise', advertise))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/data/{cid}/advertise',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def space(
         self,
         _request_timeout: Union[
@@ -2129,6 +2730,7 @@ class DataApi:
         self,
         content_type: Annotated[Optional[StrictStr], Field(description="The content type of the file. Must be valid.")] = None,
         content_disposition: Annotated[Optional[StrictStr], Field(description="The content disposition used to send the filename.")] = None,
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         body: Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
@@ -2150,6 +2752,8 @@ class DataApi:
         :type content_type: str
         :param content_disposition: The content disposition used to send the filename.
         :type content_disposition: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param body:
         :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
@@ -2177,6 +2781,7 @@ class DataApi:
         _param = self._upload_serialize(
             content_type=content_type,
             content_disposition=content_disposition,
+            advertise=advertise,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2205,6 +2810,7 @@ class DataApi:
         self,
         content_type: Annotated[Optional[StrictStr], Field(description="The content type of the file. Must be valid.")] = None,
         content_disposition: Annotated[Optional[StrictStr], Field(description="The content disposition used to send the filename.")] = None,
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         body: Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
@@ -2226,6 +2832,8 @@ class DataApi:
         :type content_type: str
         :param content_disposition: The content disposition used to send the filename.
         :type content_disposition: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param body:
         :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
@@ -2253,6 +2861,7 @@ class DataApi:
         _param = self._upload_serialize(
             content_type=content_type,
             content_disposition=content_disposition,
+            advertise=advertise,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2281,6 +2890,7 @@ class DataApi:
         self,
         content_type: Annotated[Optional[StrictStr], Field(description="The content type of the file. Must be valid.")] = None,
         content_disposition: Annotated[Optional[StrictStr], Field(description="The content disposition used to send the filename.")] = None,
+        advertise: Annotated[Optional[StrictBool], Field(description="When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.")] = None,
         body: Optional[Union[StrictBytes, StrictStr, Tuple[StrictStr, StrictBytes]]] = None,
         _request_timeout: Union[
             None,
@@ -2302,6 +2912,8 @@ class DataApi:
         :type content_type: str
         :param content_disposition: The content disposition used to send the filename.
         :type content_disposition: str
+        :param advertise: When false, the dataset is neither announced to the DHT nor served to peers. Defaults to true.
+        :type advertise: bool
         :param body:
         :type body: bytearray
         :param _request_timeout: timeout setting for this request. If one
@@ -2329,6 +2941,7 @@ class DataApi:
         _param = self._upload_serialize(
             content_type=content_type,
             content_disposition=content_disposition,
+            advertise=advertise,
             body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -2352,6 +2965,7 @@ class DataApi:
         self,
         content_type,
         content_disposition,
+        advertise,
         body,
         _request_auth,
         _content_type,
@@ -2375,6 +2989,10 @@ class DataApi:
 
         # process the path parameters
         # process the query parameters
+        if advertise is not None:
+            
+            _query_params.append(('advertise', advertise))
+            
         # process the header parameters
         if content_type is not None:
             _header_params['content-type'] = content_type

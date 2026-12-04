@@ -19,6 +19,7 @@ __version__ = "0.4.0"
 # import apis into sdk package
 from codex_api_client.api.data_api import DataApi
 from codex_api_client.api.debug_api import DebugApi
+from codex_api_client.api.names_api import NamesApi
 from codex_api_client.api.node_api import NodeApi
 
 # import ApiClient
@@ -33,6 +34,7 @@ from codex_api_client.exceptions import ApiAttributeError
 from codex_api_client.exceptions import ApiException
 
 # import models into sdk package
+from codex_api_client.models.advertise_state import AdvertiseState
 from codex_api_client.models.connection import Connection
 from codex_api_client.models.data_item import DataItem
 from codex_api_client.models.data_list import DataList

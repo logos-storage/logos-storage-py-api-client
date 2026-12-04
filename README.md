@@ -66,12 +66,19 @@ Class | Method | HTTP request | Description
 *DataApi* | [**download_network**](docs/DataApi.md#download_network) | **POST** /data/{cid}/network | Download a file from the network to the local node if it&#39;s not available locally. Note: Download is performed async. Call can return before download is completed.
 *DataApi* | [**download_network_manifest**](docs/DataApi.md#download_network_manifest) | **GET** /data/{cid}/network/manifest | Download only the dataset manifest from the network to the local node if it&#39;s not available locally.
 *DataApi* | [**download_network_stream**](docs/DataApi.md#download_network_stream) | **GET** /data/{cid}/network/stream | Download a file from the network in a streaming manner. If the file is not available locally, it will be retrieved from other nodes in the network if able.
+*DataApi* | [**get_advertise**](docs/DataApi.md#get_advertise) | **GET** /data/{cid}/advertise | Check whether the dataset is announced to the DHT and served to peers.
 *DataApi* | [**has_block**](docs/DataApi.md#has_block) | **GET** /data/{cid}/exists | Check if a block identified by CID exists in the local node.
 *DataApi* | [**list_data**](docs/DataApi.md#list_data) | **GET** /data | Lists manifest CIDs stored locally in node.
+*DataApi* | [**set_advertise**](docs/DataApi.md#set_advertise) | **POST** /data/{cid}/advertise | Announce the dataset to the DHT and serve it to peers, or stop doing both. Already published DHT records are not withdrawn, they stop being republished and expire.
 *DataApi* | [**space**](docs/DataApi.md#space) | **GET** /space | Gets a summary of the storage space allocation of the node.
 *DataApi* | [**upload**](docs/DataApi.md#upload) | **POST** /data | Upload a file in a streaming manner. Once finished, the file is stored in the node and can be retrieved by any node in the network using the returned CID.
 *DebugApi* | [**get_debug_info**](docs/DebugApi.md#get_debug_info) | **GET** /debug/info | Gets node information
 *DebugApi* | [**set_debug_log_level**](docs/DebugApi.md#set_debug_log_level) | **POST** /debug/chronicles/loglevel | Set log level at run time
+*NamesApi* | [**publish_name**](docs/NamesApi.md#publish_name) | **POST** /names | Publish a name record for the label and the CID.
+*NamesApi* | [**refresh_name**](docs/NamesApi.md#refresh_name) | **POST** /names/{nameKey}/refresh | Advertise the name record of the name key again.
+*NamesApi* | [**resolve_name**](docs/NamesApi.md#resolve_name) | **GET** /names/{nameKey} | Return the CID of the name key.
+*NamesApi* | [**resolve_name_by_key**](docs/NamesApi.md#resolve_name_by_key) | **GET** /names/{peerId}/{label} | Return the CID that the peer publishes for the label.
+*NamesApi* | [**stop_publishing_name**](docs/NamesApi.md#stop_publishing_name) | **DELETE** /names | Stop publishing the name record corresponding to the label.
 *NodeApi* | [**connect_peer**](docs/NodeApi.md#connect_peer) | **GET** /connect/{peerId} | Connect to a peer
 *NodeApi* | [**get_peer_id**](docs/NodeApi.md#get_peer_id) | **GET** /peerid | Get Node&#39;s PeerID
 *NodeApi* | [**get_spr**](docs/NodeApi.md#get_spr) | **GET** /spr | Get Node&#39;s SPR
@@ -79,6 +86,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AdvertiseState](docs/AdvertiseState.md)
  - [Connection](docs/Connection.md)
  - [DataItem](docs/DataItem.md)
  - [DataList](docs/DataList.md)
